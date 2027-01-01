@@ -1,4 +1,5 @@
-# يبني standalone/index.html من index.html + net.js + مكتبة MQTT.js
+# يبني docs/index.html (النسخة المستقلة لـ GitHub Pages) من index.html + net.js + مكتبة MQTT.js
+# npm i mqtt@5.10.1 && python3 game/build.py node_modules/mqtt/dist/mqtt.min.js
 import sys,os
 h=os.path.dirname(os.path.abspath(__file__));t=open(h+'/index.html').read();lib=open(sys.argv[1]).read()
 def r(a,b):
@@ -15,4 +16,4 @@ r("S.scr='pass';render();connect()}","S.scr='pass';const inv=/^#(\\d{4})$/.exec(
 r("<main id=\"app\">","<main id=\"app\">")
 r("<script>{\n","<script>/*! MQTT.js 5.10.1, MIT License, https://github.com/mqttjs/MQTT.js */\n"+lib.replace('</script','<\\/script')+"\n</script>\n<script>\n"+open(h+'/net.js').read()+"</script>\n<script>{\n")
 r('<meta name="claude:search"','<meta property="og:title" content="خمّن الشخص"><meta property="og:description" content="ادخل الغرفة والعب معي مباشرة"><meta name="description"')
-os.makedirs(h+'/standalone',exist_ok=True);open(h+'/standalone/index.html','w').write(t)
+d=os.path.join(os.path.dirname(h),'docs');os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(t)
